@@ -1,11 +1,14 @@
 <script setup></script>
 
 <template>
-  <h1>You did it!</h1>
-  <p>
-    Visit <a href="https://vuejs.org/" target="_blank" rel="noopener">vuejs.org</a> to read the
-    documentation
-  </p>
+  <main>
+    <img src="./assets/images/background-pattern-desktop.svg" />
+  </main>
 </template>
 
-<style scoped></style>
+<style scoped>
+main {
+  img {
+    width: 100%;
+  }
+}</style>
