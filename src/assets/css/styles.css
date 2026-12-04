@@ -1,11 +1,15 @@
 :root {
   --cl-purple-100: #f8eeff;
   --cl-purple-950: #301534;
-  --cl-purple-600: #8B6990;
-  --cl-violet-600: #AD28EB;
+  --cl-purple-600: #8b6990;
+  --cl-violet-600: #ad28eb;
   --cl-white: #fff;
   --cl-black: #000;
-
+  --spacing-100: 8px;
+  --spacing-200: 16px;
+  --spacing-300: 24px;
+  --spacing-400: 32px;
+  --spacing-500: 40px;
 }
 *,
 body {
@@ -18,4 +22,17 @@ body {
   font-family: "Work Sans", sans-serif;
   font-style: normal;
   background-color: var(--cl-purple-100);
+}
+
+.text-preset-1 {
+  font-size: 56px;
+  line-height: 66px;
+}
+.text-preset-2 {
+  font-size: 18px;
+  line-height: 21px;
+}
+.text-preset-3 {
+  font-size: 16px;
+  line-height: 24px;
 }
