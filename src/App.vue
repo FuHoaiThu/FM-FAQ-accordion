@@ -19,4 +19,9 @@ main {
   justify-content: center;
   align-items: center;
 }
+@media screen and (max-width: 767px) {
+  main {
+    background-image: url('./assets/images/background-pattern-mobile.svg');
+  }
+}
 </style>

@@ -1,18 +1,19 @@
 <template>
   <section class="container">
     <header class="header">
-      <img src="../assets/images/icon-star.svg" alt="header-icon" />
+      <img src="../assets/images/icon-star.svg" alt="" />
       <h1 class="text-preset-1">FAQs</h1>
     </header>
     <ul>
       <li v-for="faq in faqs" :key="faq.id">
-        <FAQ :data="faq"/>
+        <FAQ :data="faq" :idActive="faqActive" @toggle="handleUpdateActiveId" />
       </li>
     </ul>
   </section>
 </template>
 <script setup>
-import FAQ from './FAQ.vue';
+import { ref } from "vue";
+import FAQ from "./FAQ.vue";
 const faqs = [
   {
     id: 0,
@@ -39,26 +40,49 @@ const faqs = [
       "The best place to get help is inside Frontend Mentor's Discord community. There's a help channel where you can ask questions and seek support from other community members.",
   },
 ];
+const faqActive = ref(-1);
+
+const handleUpdateActiveId = (id) => {
+  faqActive.value = faqActive.value === id ? -1 : id;
+};
 </script>
 <style>
 .container {
   background-color: var(--cl-white);
   border-radius: 16px;
   box-shadow: 0px 32px 56px 0px #5000761a;
-  min-width: 600px;
+  width: 600px;
   padding: var(--spacing-400);
 }
 .header {
   display: flex;
   align-items: center;
   gap: 24px;
-  padding-bottom: var(--spacing-300);
-  svg {
+  img {
     width: 40px;
     height: 40px;
   }
   h1 {
     color: var(--cl-purple-950);
+  }
+}
+ul li {
+  border-bottom: 1px solid var(--cl-purple-100);
+}
+@media screen and (max-width: 767px) {
+  .container {
+    margin: 0 15px;
+    padding: var(--spacing-300);
+  }
+  .header {
+    img {
+      width: 24px;
+      height: 24px;
+    }
+    h1 {
+      font-size: 32px;
+      line-height: 1;
+    }
   }
 }
 </style>
